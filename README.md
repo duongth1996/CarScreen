@@ -37,3 +37,5 @@ https://github.com/andreknieriem/open-headunit
 ## Public build
 
 This repository is public. A push to `main` triggers the GitHub Actions APK build workflow.
+
+Build pipeline recheck: 2026-12-17.
