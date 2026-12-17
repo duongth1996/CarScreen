@@ -33,3 +33,7 @@ including making the corresponding source and modifications available.
 
 See the upstream repository and its license:
 https://github.com/andreknieriem/open-headunit
+
+## Public build
+
+This repository is public. A push to `main` triggers the GitHub Actions APK build workflow.
