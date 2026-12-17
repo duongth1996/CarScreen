@@ -24,7 +24,7 @@ def set_resource(path: Path, tag: str, name: str, value: str) -> None:
     if not path.is_file():
         raise SystemExit(f"Required resource is missing: {path}")
     data = path.read_text(encoding="utf-8")
-    pattern = rf'(<{tag}\\s+name="{re.escape(name)}">).*?(</{tag}>)'
+    pattern = rf'(<{tag}\s+name="{re.escape(name)}">).*?(</{tag}>)'
     updated, count = re.subn(pattern, lambda m: m.group(1) + value + m.group(2), data, count=1, flags=re.S)
     if count != 1:
         raise SystemExit(f"Expected <{tag} name=\"{name}\"> in {path}")
@@ -75,7 +75,6 @@ for key, value in base_palette.items():
 
 night_colors = root / "app/src/main/res/values-night/colors.xml"
 night_palette = {
-    "brand_primary": "#FFC15A",
     "home_panel": "#0B1219",
     "home_panel_stroke": "#1D2A36",
     "home_tile": "#131F2A",
@@ -96,10 +95,10 @@ for key, value in night_palette.items():
     set_resource(night_colors, "color", key, value)
 
 (root / "CARSCREEN-BUILD-NOTES.txt").write_text(
-    "CarScreen build based on Open Headunit.\\n"
-    "Application ID: com.carscreen.receiver\\n"
-    "Rider Amber visual theme is applied by scripts/brand.py.\\n"
-    "Upstream protocol engine and license notices are preserved.\\n",
+    "CarScreen build based on Open Headunit.\n"
+    "Application ID: com.carscreen.receiver\n"
+    "Rider Amber visual theme is applied by scripts/brand.py.\n"
+    "Upstream protocol engine and license notices are preserved.\n",
     encoding="utf-8",
 )
 print("CarScreen Rider Amber branding applied successfully.")
