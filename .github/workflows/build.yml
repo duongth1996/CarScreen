@@ -1,0 +1,58 @@
+name: Build CarScreen APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carscreen-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout CarScreen build configuration
+        uses: actions/checkout@v4
+
+      - name: Checkout Open Headunit source
+        uses: actions/checkout@v4
+        with:
+          repository: andreknieriem/open-headunit
+          ref: main
+          path: open-headunit
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build components
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.22.1"
+
+      - name: Apply CarScreen branding
+        run: python3 scripts/brand.py open-headunit
+
+      - name: Build CarScreen debug APK
+        working-directory: open-headunit
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleGithubDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarScreen-debug-${{ github.run_number }}
+          path: open-headunit/app/build/outputs/apk/github/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
